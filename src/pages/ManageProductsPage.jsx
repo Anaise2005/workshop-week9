@@ -1,44 +1,29 @@
 import { useEffect, useState } from "react"
 import axios from "axios"
+import { useProducts } from "../features/products/queries"
 
 const LIMIT = 12
 
 export default function ManageProductsPage() {
-  const [products, setProducts] = useState([])
-  const [total, setTotal] = useState(0)
-  const [totalPages, setTotalPages] = useState(0)
-  const [page, setPage] = useState(1)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-
+  
   const [title, setTitle] = useState("")
   const [price, setPrice] = useState("")
   const [saving, setSaving] = useState(false)
   const [deletingId, setDeletingId] = useState(null)
+   
+const { data, isPending, isError, error, refetch } = useProducts({
+  limit: LIMIT,
+  skip: (page - 1) * LIMIT,
+})
 
-  // Fetch the list
-  useEffect(() => {
-    setLoading(true)
-    axios
-      .get("https://dummyjson.com/products", {
-        params: { limit: LIMIT, skip: (page - 1) * LIMIT },
-      })
-      .then((res) => {
-        setProducts(res.data.products)
-        setTotal(res.data.total)
-        setLoading(false)
-      })
-      .catch((err) => {
-        setError(err.message)
-        setLoading(false)
-      })
-  }, [page])
-
-  // Derived value stored in state, kept in sync by a second effect
-  useEffect(() => {
-    setTotalPages(Math.ceil(total / LIMIT))
-  }, [total])
-
+if (isPending) return <p className="p-8 text-center">Loading…</p>
+if (isError)
+  return (
+    <p className="p-8 text-center text-red-600">
+      {error.message} <button onClick={refetch} className="underline">Retry</button>
+    </p>
+  )
+  
   function handleAdd(e) {
     e.preventDefault()
     setSaving(true)
