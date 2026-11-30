@@ -15,3 +15,14 @@
 ## Baseline metrics
 - Lines in ManageProductsPage.jsx: (run the command below)
 - Requests: open /manage → 1; page 2 → 1; back to page 1 → 1 (no cache)
+## After
+- Lines in ManageProductsPage.jsx: __ (was __)
+- useState hooks: 1 (was 9); useEffects: 1 (was 2, and it only prefetches)
+- Requests: back to page 1 → 0 (cached); page 2 → 0 on click (prefetched)
+
+## Bugs fixed
+- Race condition between pages (React Query cancels outdated requests)
+- Error that never cleared (retry + refetch)
+- Derived `totalPages` state removed
+- Delete feels instant and rolls back on failure
+- Add/delete no longer leave `products` and `total` out of sync
