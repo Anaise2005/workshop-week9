@@ -51,3 +51,7 @@ function ProductsPage() {
   const { status, data, error } = useProducts({ limit: 12, skip: 0 })
   
 }
+export async function deleteProduct(id) {
+  const { data } = await api.delete(`/products/${id}`)
+  return data
+}
