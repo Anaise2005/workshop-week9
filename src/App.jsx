@@ -4,7 +4,7 @@ import CategoriesPage from "./pages/CategoriesPage"
 import ProductDetailPage from "./pages/ProductDetailPage"
 import AddProductPage from "./pages/AddProductPage"
 import ProductFeedPage from "./pages/ProductFeedPage"
-
+import ManageProductsPage from "./pages/ManageProductsPage"
 
 
 const linkClass = ({ isActive }) =>
@@ -28,6 +28,7 @@ export default function App() {
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/products/new" element={<AddProductPage />} />
           <Route path="/feed" element={<ProductFeedPage />} />
+          <Route path="/manage" element={<ManageProductsPage />} />
         </Routes>
       </main>
     </div>
